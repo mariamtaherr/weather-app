@@ -4,8 +4,10 @@ import WeatherCard from './components/WeatherCard'
 import Favorites from './components/Favorites'
 import ThemeToggle from './components/ThemeToggle'
 
-const GEO_URL = import.meta.env.VITE_GEO_URL
-const WEATHER_URL = import.meta.env.VITE_WEATHER_URL
+// Public Open-Meteo endpoints. Fallbacks are required for GitHub Pages,
+// where local .env files and Vercel environment variables are not available.
+const GEO_URL = import.meta.env.VITE_GEO_URL || 'https://geocoding-api.open-meteo.com/v1'
+const WEATHER_URL = import.meta.env.VITE_WEATHER_URL || 'https://api.open-meteo.com/v1'
 
 function App() {
   const [weather, setWeather] = useState(null)
